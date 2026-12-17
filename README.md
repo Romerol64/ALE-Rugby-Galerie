@@ -9,7 +9,25 @@ Un site qui ne sert qu'à une chose : montrer les photos du club et permettre à
 
 ---
 
-## Ajouter un album (aucune connaissance technique nécessaire)
+## Espace administrateur (le plus simple)
+
+Ouvrez **`admin.html`** à la fin de l'adresse du site (lien « Espace administrateur » en bas de chaque page) :
+https://romerol64.github.io/ALE-Rugby-Galerie/admin.html
+
+On peut y créer un album (date, catégorie, titre, photos), ajouter ou supprimer des photos, renommer ou supprimer un album. Ça marche aussi depuis un téléphone. Les photos sont réduites à 3000 pixels avant l'envoi, ce qui accélère l'envoi et retire les données de localisation (GPS).
+
+**Première connexion :** il faut une clé d'accès GitHub, créée une fois par appareil ou par personne. Les étapes sont rappelées sur la page de connexion :
+1. https://github.com/settings/personal-access-tokens/new
+2. Nom « Galerie photo », expiration 1 an.
+3. Repository access : **Only select repositories** → ce dépôt.
+4. Repository permissions → **Contents : Read and write**.
+5. Generate token, puis coller la clé dans l'espace administrateur.
+
+Pour un autre bénévole : ajoutez-le comme collaborateur (Settings → Collaborators). Il crée ensuite une clé « classic » (https://github.com/settings/tokens/new) avec la case **public_repo**.
+
+La clé reste enregistrée dans le navigateur de l'appareil. Sur un ordinateur partagé, cliquez sur « Se déconnecter » après usage. Si une clé est perdue ou volée, supprimez-la sur GitHub (Settings → Developer settings) : elle ne marche plus immédiatement.
+
+## Ajouter un album directement sur GitHub (autre méthode)
 
 1. Sur votre ordinateur, mettez les photos dans un dossier nommé comme l'album, par exemple :
 

@@ -66,10 +66,12 @@ async function main() {
   albums.sort((a, b) => (b.date || '').localeCompare(a.date || '') || a.titre.localeCompare(b.titre, 'fr'));
   fs.writeFileSync(path.join(OUT, 'data.json'), JSON.stringify({ genere: new Date().toISOString(), albums }));
 
-  let html = fs.readFileSync(path.join(ROOT, 'src', 'index.html'), 'utf8');
-  html = html.replace('"__CLUB__"', JSON.stringify(club).replace(/</g, '\\u003c'))
-    .replace(/__NOM__/g, club.nom.replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c])));
-  fs.writeFileSync(path.join(OUT, 'index.html'), html);
+  for (const page of ['index.html', 'admin.html']) {
+    let html = fs.readFileSync(path.join(ROOT, 'src', page), 'utf8');
+    html = html.replace('"__CLUB__"', () => JSON.stringify(club).replace(/</g, '\\u003c'))
+      .replace(/__NOM__/g, () => club.nom.replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c])));
+    fs.writeFileSync(path.join(OUT, page), html);
+  }
   for (const f of [club.logo, club.logoCouleur, club.favicon]) if (f && fs.existsSync(path.join(ROOT, f))) fs.copyFileSync(path.join(ROOT, f), path.join(OUT, path.basename(f)));
   fs.copyFileSync(require.resolve('jszip/dist/jszip.min.js'), path.join(OUT, 'jszip.min.js'));
   fs.writeFileSync(path.join(OUT, '.nojekyll'), '');

@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Administration – __NOM__</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0048dc">
+<link rel="icon" href="favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--club:#0048dc;
+--or:linear-gradient(115deg,#7a5c08 0%,#a8871a 26%,#d2b13e 48%,#b8962a 62%,#7f610c 100%);
+--bg:light-dark(#f5f6f9,#0a0f1e);--card:light-dark(#fff,#121a2e);--ink:light-dark(#141824,#eef1f8);--mute:light-dark(#646b7a,#a3abbd);--line:light-dark(#e1e4eb,#263049);--rouge:light-dark(#b42318,#ff8a80)}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.55 Jost,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-weight:500;line-height:1.1;margin:0}
+a{color:inherit}
+.wrap{max-width:1100px;margin:0 auto;padding:0 20px}
+button,.btn{font:500 16px Jost,sans-serif;min-height:46px;padding:0 20px;border-radius:3px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:8px;text-decoration:none;white-space:nowrap}
+button:disabled{opacity:.5;cursor:default}
+.or{background:var(--or);border:0;color:#fff;font-weight:600;text-shadow:0 1px 2px #0000004d}
+.bleu{background:var(--club);border-color:var(--club);color:#fff}
+.danger{color:var(--rouge);border-color:currentColor;background:none}
+:focus-visible{outline:2px solid #bd9c20;outline-offset:2px}
+input,select{font:400 16px Jost,sans-serif;min-height:46px;padding:0 12px;border:1px solid var(--line);border-radius:3px;background:var(--card);color:var(--ink);width:100%}
+label{display:grid;gap:4px;font-size:14px;color:var(--mute)}
+header{background:var(--club);color:#fff}
+header .wrap{display:flex;align-items:center;gap:14px;min-height:72px;flex-wrap:wrap;padding-block:8px}
+header img{height:44px;width:auto}
+header b{font-weight:500;line-height:1.15}
+header b small{display:block;font-weight:300;opacity:.85;font-size:14px}
+header nav{margin-left:auto;display:flex;gap:8px}
+header nav .btn,header nav button{color:#fff;background:none;border-color:#ffffff66;min-height:40px;padding:0 14px;font-size:15px}
+main.wrap{padding-top:28px;padding-bottom:80px}
+.carte{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:24px}
+.connexion{max-width:560px;margin:30px auto}
+.connexion h1{font-size:30px;margin-bottom:6px}
+.connexion ol{padding-left:20px;color:var(--mute);font-size:15px}
+.connexion form{display:grid;gap:14px;margin-top:16px}
+.tete{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:18px}
+.tete h1{font-size:30px;margin-right:auto}
+.liste{display:grid;gap:8px}
+.alb{display:grid;grid-template-columns:72px minmax(0,1fr) auto;gap:14px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:6px;padding:10px 14px 10px 10px;text-align:left;width:100%;min-height:0;font-weight:400}
+.alb img,.alb .ph{width:72px;height:54px;object-fit:cover;border-radius:3px;background:var(--bg)}
+.alb b{font-weight:500;display:block}
+.alb small{color:var(--mute)}
+.alb .n{color:var(--mute);font-size:15px}
+.champs{display:grid;grid-template-columns:170px minmax(0,1fr) minmax(0,2fr);gap:12px;margin-bottom:6px}
+@media(max-width:700px){.champs{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.champs .titre{grid-column:1/-1}}
+.apercu-nom{font-size:14px;color:var(--mute);margin:4px 0 18px}
+.apercu-nom code{color:var(--ink);overflow-wrap:anywhere}
+.depot{border:2px dashed var(--line);border-radius:6px;padding:30px 16px;text-align:center;cursor:pointer;background:var(--card);display:block;color:var(--ink);font-size:16px}
+.depot.survol{border-color:#bd9c20;background:light-dark(#fffaf0,#1c1a10)}
+.depot input{display:none}
+.depot small{display:block;color:var(--mute);margin-top:4px}
+.grille{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:8px;margin:16px 0}
+.ph-c{position:relative;aspect-ratio:1;background:var(--line);border-radius:3px;overflow:hidden;border:0;padding:0;min-height:0}
+.ph-c img{width:100%;height:100%;object-fit:cover}
+.ph-c span{position:absolute;inset:auto 0 0;background:#000a;color:#fff;font-size:12px;padding:2px 6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-align:left}
+.ph-c .x{position:absolute;top:6px;right:6px;width:28px;height:28px;border-radius:50%;background:#000a;color:#fff;display:grid;place-items:center;font-size:16px;line-height:1}
+.ph-c[aria-pressed=true]{outline:3px solid var(--rouge);outline-offset:-3px}
+.ph-c[aria-pressed=true] img{opacity:.45}
+.ph-c[aria-pressed=true] .x{background:var(--rouge)}
+.actions{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:10px}
+.actions .esp{margin-right:auto}
+.sec{margin-top:26px;padding-top:20px;border-top:1px solid var(--line)}
+.sec h2{font-size:21px;margin-bottom:12px}
+.note{color:var(--mute);font-size:14px}
+.etat{position:fixed;left:0;right:0;bottom:0;background:var(--ink);color:var(--bg);z-index:20;display:none}
+.etat.vu{display:block}
+body.avec-etat main{padding-bottom:160px}
+.etat .wrap{padding-block:14px;display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+.etat .t{margin-right:auto}
+.etat .barre{height:4px;background:#ffffff33;flex-basis:100%;border-radius:2px;overflow:hidden}
+.etat .barre i{display:block;height:100%;width:0;background:var(--or);transition:width .2s}
+.etat button{background:none;color:inherit;border-color:currentColor;min-height:38px}
+.err{color:var(--rouge);font-size:15px}
+.vide{color:var(--mute);padding:30px 0;text-align:center}
+</style>
+</head>
+<body>
+<header><div class="wrap"><img id="logo" alt=""><b>Administration<small>__NOM__</small></b>
+<nav><a class="btn" href="./">Voir le site</a><button id="deco" hidden>Se déconnecter</button></nav></div></header>
+<main class="wrap" id="app"></main>
+<div class="etat" id="etat" role="status"><div class="wrap"><span class="t" id="etatT"></span><button id="etatX" hidden>OK</button><div class="barre"><i id="etatB"></i></div></div></div>
+<script>
+{
+const CLUB = "__CLUB__";
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+document.documentElement.style.setProperty('--club', CLUB.couleurPrincipale);
+if (CLUB.logo) $('logo').src = CLUB.logo.split('/').pop(); else $('logo').remove();
+const CATS = CLUB.categories || [];
+const IMG = /\.(jpe?g|png|webp)$/i;
+const MAX = 3000; // côté le plus long des photos envoyées, en pixels
+const store = { get: k => { try { return localStorage.getItem(k) } catch { return null } }, set: (k, v) => { try { v == null ? localStorage.removeItem(k) : localStorage.setItem(k, v) } catch {} } };
+
+let TOKEN = store.get('ale-admin-jeton'), REPO = CLUB.depot, BR = 'main';
+let ARBRE = [], ALBUMS = [], PUBLIE = {};
+
+// ---------- GitHub ----------
+async function gh(chemin, opts = {}) {
+  const r = await fetch(`https://api.github.com/repos/${REPO}${chemin}`, {
+    ...opts, headers: { Authorization: `Bearer ${TOKEN}`, Accept: 'application/vnd.github+json', 'X-GitHub-Api-Version': '2022-11-28', ...(opts.body ? { 'Content-Type': 'application/json' } : {}) }
+  });
+  if (!r.ok) { const e = new Error((await r.json().catch(() => ({}))).message || r.statusText); e.status = r.status; throw e; }
+  return r.status === 204 ? null : r.json();
+}
+async function charger() {
+  const ref = await gh(`/git/ref/heads/${BR}`);
+  const com = await gh(`/git/commits/${ref.object.sha}`);
+  const t = await gh(`/git/trees/${com.tree.sha}?recursive=1`);
+  ARBRE = t.tree.filter(e => e.type === 'blob' && e.path.startsWith('photos/') && IMG.test(e.path));
+  const m = new Map();
+  for (const e of ARBRE) {
+    const [, dossier, nom] = e.path.split('/');
+    if (!nom) continue;
+    if (!m.has(dossier)) m.set(dossier, { dossier, ...lireNom(dossier), photos: [] });
+    m.get(dossier).photos.push({ nom, path: e.path, sha: e.sha });
+  }
+  ALBUMS = [...m.values()].sort((a, b) => (b.date || '').localeCompare(a.date || '') || a.titre.localeCompare(b.titre, 'fr'));
+  ALBUMS.forEach(a => a.photos.sort((x, y) => x.nom.localeCompare(y.nom, 'fr', { numeric: true })));
+  try { const d = await (await fetch('data.json', { cache: 'no-cache' })).json(); PUBLIE = Object.fromEntries(d.albums.map(a => [a.dossier, a])); } catch { PUBLIE = {}; }
+}
+// Un seul commit pour toutes les modifications (ajouts : sha d'un blob ; suppressions : sha null)
+async function commit(changes, message) {
+  for (let essai = 0; essai < 3; essai++) {
+    const ref = await gh(`/git/ref/heads/${BR}`);
+    const parent = ref.object.sha;
+    const base = (await gh(`/git/commits/${parent}`)).tree.sha;
+    const tree = await gh('/git/trees', { method: 'POST', body: JSON.stringify({ base_tree: base, tree: changes.map(c => ({ path: c.path, mode: '100644', type: 'blob', sha: c.sha })) }) });
+    const c = await gh('/git/commits', { method: 'POST', body: JSON.stringify({ message, tree: tree.sha, parents: [parent] }) });
+    try { await gh(`/git/refs/heads/${BR}`, { method: 'PATCH', body: JSON.stringify({ sha: c.sha }) }); return; }
+    catch (e) { if (e.status !== 422 || essai === 2) throw e; }
+  }
+}
+
+// ---------- noms d'albums ----------
+function lireNom(n) {
+  let rest = n.trim(), date = '', categorie = '';
+  const m = rest.match(/^(\d{4}-\d{2}-\d{2})\s*(.*)$/); if (m) { date = m[1]; rest = m[2]; }
+  const c = CATS.find(c => rest.toLowerCase().startsWith(c.toLowerCase())); if (c) { categorie = c; rest = rest.slice(c.length); }
+  return { date, categorie, titre: rest.replace(/^[\s\-–—:]+/, '').trim() || n };
+}
+const propre = s => s.replace(/[\/\\:*?"<>|#%]+/g, ' ').replace(/\s+/g, ' ').trim();
+const faireNom = (date, cat, titre) => `${date} ${cat} - ${propre(titre)}`;
+const brut = p => `https://raw.githubusercontent.com/${REPO}/${BR}/${p.split('/').map(encodeURIComponent).join('/')}`;
+const fmtDate = d => d ? new Date(d + 'T12:00:00').toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', year: 'numeric' }) : 'sans date';
+const aujourdhui = () => { const d = new Date(); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`; };
+
+// ---------- état / progression ----------
+function etat(t, pct, fini) {
+  $('etat').classList.add('vu'); document.body.classList.add('avec-etat'); $('etatT').textContent = t;
+  $('etatB').style.width = (pct ?? 0) + '%'; $('etatX').hidden = !fini;
+  clearTimeout(etat.t); if (fini) etat.t = setTimeout(fermerEtat, 10000);
+}
+const fermerEtat = () => { $('etat').classList.remove('vu'); document.body.classList.remove('avec-etat'); };
+$('etatX').onclick = fermerEtat;
+const occupe = v => document.querySelectorAll('main button, main input, main select').forEach(e => e.disabled = v);
+function erreur(e) {
+  console.error(e);
+  const m = e.status === 401 ? 'Clé refusée par GitHub : elle a peut-être expiré. Déconnectez-vous et collez une nouvelle clé.'
+    : e.status === 403 || e.status === 404 ? 'Cette clé n\'a pas le droit de modifier le dépôt.'
+    : 'Erreur : ' + e.message + '. Vérifiez votre connexion et réessayez.';
+  etat(m, 0, true); occupe(false);
+}
+
+// ---------- photos : réduction dans le navigateur ----------
+async function preparer(f) {
+  const bmp = await createImageBitmap(f, { imageOrientation: 'from-image' });
+  const k = Math.min(1, MAX / Math.max(bmp.width, bmp.height));
+  const c = document.createElement('canvas'); c.width = Math.round(bmp.width * k); c.height = Math.round(bmp.height * k);
+  c.getContext('2d').drawImage(bmp, 0, 0, c.width, c.height); bmp.close?.();
+  const b = await new Promise(r => c.toBlob(r, 'image/jpeg', 0.9));
+  return new Promise(r => { const fr = new FileReader(); fr.onload = () => r(fr.result.split(',')[1]); fr.readAsDataURL(b); });
+}
+const nomFichier = (f, pris) => {
+  let base = (f.name.replace(/\.[^.]+$/, '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^\w-]+/g, '_').replace(/^_+|_+$/g, '') || 'photo');
+  let n = base + '.jpg', i = 2; while (pris.has(n.toLowerCase())) n = `${base}-${i++}.jpg`;
+  pris.add(n.toLowerCase()); return n;
+};
+async function envoyer(fichiers, dossier, dejaLa) {
+  const pris = new Set(dejaLa.map(n => n.toLowerCase())), changes = [];
+  let fait = 0;
+  const file = fichiers.map(f => ({ f, nom: nomFichier(f, pris) }));
+  const travail = async () => {
+    for (let x; (x = file.shift());) {
+      let b64;
+      try { b64 = await preparer(x.f); } catch { etat(`« ${x.f.name} » n'est pas une photo lisible : ignorée.`, 0); continue; }
+      const blob = await gh('/git/blobs', { method: 'POST', body: JSON.stringify({ content: b64, encoding: 'base64' }) });
+      changes.push({ path: `photos/${dossier}/${x.nom}`, sha: blob.sha });
+      fait++; etat(`Envoi des photos : ${fait} / ${fichiers.length}`, fait / fichiers.length * 92);
+    }
+  };
+  await Promise.all([travail(), travail(), travail()]);
+  if (!changes.length) throw new Error('aucune photo lisible');
+  return changes;
+}
+const fini = t => { etat(t + ' Le site public sera à jour dans 1 à 3 minutes.', 100, true); };
+
+// ---------- écrans ----------
+function ecranConnexion(msg) {
+  $('deco').hidden = true;
+  const [o, r] = (REPO || '').split('/');
+  $('app').innerHTML = `<div class="carte connexion"><h1>Espace administrateur</h1>
+  <p>Pour ajouter ou supprimer des photos, collez votre clé d'accès GitHub. Elle reste enregistrée sur cet appareil.</p>
+  <details><summary>Je n'ai pas de clé</summary><ol>
+    <li>Connectez-vous à GitHub, puis ouvrez <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">la page de création de clé</a>.</li>
+    <li>Nom : « Galerie photo ». Expiration : 1 an.</li>
+    <li>Repository access : <b>Only select repositories</b> → <b>${esc(r || 'le dépôt de la galerie')}</b>.</li>
+    <li>Permissions → Repository permissions → <b>Contents : Read and write</b>.</li>
+    <li>Cliquez sur « Generate token », copiez la clé (elle commence par <code>github_pat_</code>) et collez-la ci-dessous.</li>
+  </ol><p class="note">Vous n'êtes pas propriétaire du dépôt ? Demandez à ${esc(o || 'son propriétaire')} de vous ajouter comme collaborateur, puis créez une clé « classic » avec la case <b>public_repo</b>.</p></details>
+  <form id="fco"><label>Clé d'accès GitHub<input id="jeton" type="password" autocomplete="off" placeholder="github_pat_…" required></label>
+  ${msg ? `<p class="err">${esc(msg)}</p>` : ''}<button class="or">Se connecter</button></form></div>`;
+  $('fco').onsubmit = async e => {
+    e.preventDefault(); TOKEN = $('jeton').value.trim();
+    try {
+      const d = await gh('');
+      if (!d.permissions?.push) throw Object.assign(new Error(), { status: 403 });
+      BR = d.default_branch || 'main'; store.set('ale-admin-jeton', TOKEN); demarrer();
+    } catch (er) { TOKEN = null; ecranConnexion(er.status === 401 ? 'Cette clé n\'est pas valide.' : er.status ? 'Cette clé n\'a pas le droit de modifier le dépôt de la galerie.' : 'Connexion impossible. Vérifiez votre réseau.'); }
+  };
+}
+
+async function demarrer() {
+  $('deco').hidden = false;
+  $('app').innerHTML = '<p class="vide">Chargement des albums…</p>';
+  try { await charger(); } catch (e) { if (e.status === 401) { store.set('ale-admin-jeton', null); return ecranConnexion('Votre clé a expiré ou a été supprimée. Collez une nouvelle clé.'); } return erreur(e); }
+  route();
+}
+
+function ecranListe() {
+  const tot = ALBUMS.reduce((s, a) => s + a.photos.length, 0);
+  $('app').innerHTML = `<div class="tete"><h1>Albums</h1><span class="note">${ALBUMS.length} albums · ${tot} photos</span><a class="btn or" href="#nouveau">+ Nouvel album</a></div>
+  <div class="liste">${ALBUMS.map((a, i) => { const p = PUBLIE[a.dossier];
+    return `<a class="alb btn" href="#a${i}">${p ? `<img src="${esc(p.photos[0].t)}" alt="" loading="lazy">` : '<span class="ph"></span>'}
+    <span><b>${esc(a.titre)}</b><small>${esc(a.categorie || 'Sans catégorie')} · ${esc(fmtDate(a.date))}${p ? '' : ' · en cours de publication'}</small></span><span class="n">${a.photos.length} photos</span></a>`; }).join('') || '<p class="vide">Aucun album. Créez le premier !</p>'}</div>`;
+}
+
+function champs(a) {
+  return `<div class="champs"><label>Date<input type="date" id="fdate" value="${esc(a.date || aujourdhui())}" required></label>
+  <label>Catégorie<select id="fcat">${CATS.map(c => `<option ${c === a.categorie ? 'selected' : ''}>${esc(c)}</option>`).join('')}</select></label>
+  <label class="titre">Titre de l'album<input id="ftitre" value="${esc(a.titre || '')}" placeholder="ex. Victoire contre Voiron" maxlength="90" required></label></div>
+  <p class="apercu-nom">Dossier : <code id="fnom"></code></p>`;
+}
+const lireChamps = () => ({ date: $('fdate').value, cat: $('fcat').value, titre: $('ftitre').value.trim() });
+function suivreNom() {
+  const maj = () => { const c = lireChamps(); $('fnom').textContent = c.titre && c.date ? faireNom(c.date, c.cat, c.titre) : '—'; };
+  ['fdate', 'fcat', 'ftitre'].forEach(i => $(i).addEventListener('input', maj)); maj();
+}
+function zoneDepot(onFiles) {
+  const z = $('depot'), inp = $('fichiers');
+  inp.onchange = () => { onFiles([...inp.files]); inp.value = ''; };
+  z.ondragover = e => { e.preventDefault(); z.classList.add('survol'); };
+  z.ondragleave = () => z.classList.remove('survol');
+  z.ondrop = e => { e.preventDefault(); z.classList.remove('survol'); onFiles([...e.dataTransfer.files]); };
+}
+const depotHtml = t => `<label class="depot" id="depot"><input type="file" id="fichiers" accept="image/*" multiple>${t}<small>Glissez les photos ici ou touchez pour les choisir. Elles sont réduites à ${MAX} pixels avant l'envoi.</small></label>`;
+
+function apercus(liste, el, retirer) {
+  el.innerHTML = liste.map((f, i) => `<button class="ph-c" data-r="${i}" title="Retirer"><img alt="" src="${URL.createObjectURL(f)}"><span>${esc(f.name)}</span><b class="x">×</b></button>`).join('');
+  el.querySelectorAll('[data-r]').forEach(b => b.onclick = () => retirer(+b.dataset.r));
+}
+
+function ecranNouveau() {
+  let fichiers = [];
+  $('app').innerHTML = `<div class="tete"><h1>Nouvel album</h1><a class="btn" href="#">Annuler</a></div><div class="carte">
+  ${champs({ categorie: CATS[0] })}${depotHtml('<b>Ajouter des photos</b>')}
+  <div class="grille" id="apercus"></div>
+  <div class="actions"><span class="esp note" id="nb">Aucune photo</span><button class="or" id="publier">Publier l'album</button></div></div>`;
+  suivreNom();
+  const maj = () => { apercus(fichiers, $('apercus'), i => { fichiers.splice(i, 1); maj(); }); $('nb').textContent = fichiers.length ? `${fichiers.length} photo${fichiers.length > 1 ? 's' : ''}` : 'Aucune photo'; };
+  zoneDepot(f => { fichiers.push(...f.filter(x => x.type.startsWith('image/') || IMG.test(x.name))); maj(); });
+  $('publier').onclick = async () => {
+    const c = lireChamps();
+    if (!c.titre || !c.date) return etat('Indiquez une date et un titre.', 0, true);
+    if (!fichiers.length) return etat('Ajoutez au moins une photo.', 0, true);
+    const dossier = faireNom(c.date, c.cat, c.titre);
+    const existe = ALBUMS.find(a => a.dossier === dossier);
+    occupe(true);
+    try {
+      const ch = await envoyer(fichiers, dossier, existe ? existe.photos.map(p => p.nom) : []);
+      etat('Enregistrement…', 95);
+      await commit(ch, `Ajout de l'album « ${dossier} » (${ch.length} photos)`);
+      fini(`Album publié : ${ch.length} photos.`);
+      await charger(); location.hash = '#a' + ALBUMS.findIndex(a => a.dossier === dossier);
+    } catch (e) { erreur(e); }
+  };
+}
+
+function ecranAlbum(i) {
+  const a = ALBUMS[i]; if (!a) return (location.hash = '');
+  const pub = Object.fromEntries((PUBLIE[a.dossier]?.photos || []).map(p => [p.nom, p.t]));
+  const asuppr = new Set(); let nouveaux = [];
+  $('app').innerHTML = `<div class="tete"><h1>${esc(a.titre)}</h1><a class="btn" href="#">‹ Tous les albums</a></div>
+  <div class="carte">
+    ${champs(a)}<div class="actions"><button class="bleu" id="renommer">Enregistrer les informations</button></div>
+    <div class="sec"><h2>Ajouter des photos</h2>${depotHtml('<b>Ajouter des photos à cet album</b>')}
+      <div class="grille" id="apercus"></div><div class="actions" id="actAjout" hidden><span class="esp note" id="nb"></span><button class="or" id="ajouter">Envoyer les photos</button></div></div>
+    <div class="sec"><h2>Photos de l'album (${a.photos.length})</h2><p class="note">Touchez les photos à supprimer, puis confirmez.</p>
+      <div class="grille" id="existantes">${a.photos.map((p, j) => `<button class="ph-c" data-j="${j}" aria-pressed="false"><img src="${esc(pub[p.nom] || brut(p.path))}" alt="" loading="lazy"><span>${esc(p.nom)}</span><b class="x">×</b></button>`).join('')}</div>
+      <div class="actions"><span class="esp note" id="nsup"></span><button class="danger" id="suppr" disabled>Supprimer la sélection</button><button class="danger" id="supprAlb">Supprimer tout l'album</button></div></div>
+  </div>`;
+  suivreNom();
+  $('existantes').onclick = e => { const b = e.target.closest('[data-j]'); if (!b) return; const j = +b.dataset.j; asuppr.has(j) ? asuppr.delete(j) : asuppr.add(j); b.setAttribute('aria-pressed', asuppr.has(j)); $('suppr').disabled = !asuppr.size; $('nsup').textContent = asuppr.size ? `${asuppr.size} à supprimer` : ''; };
+  const maj = () => { apercus(nouveaux, $('apercus'), k => { nouveaux.splice(k, 1); maj(); }); $('actAjout').hidden = !nouveaux.length; $('nb').textContent = `${nouveaux.length} nouvelle${nouveaux.length > 1 ? 's' : ''} photo${nouveaux.length > 1 ? 's' : ''}`; };
+  zoneDepot(f => { nouveaux.push(...f.filter(x => x.type.startsWith('image/') || IMG.test(x.name))); maj(); });
+  const apres = async (t, dossier) => { fini(t); await charger(); const k = ALBUMS.findIndex(x => x.dossier === dossier); k < 0 ? (location.hash = '', route()) : (location.hash = '#a' + k, route()); };
+  $('ajouter').onclick = async () => {
+    occupe(true);
+    try { const ch = await envoyer(nouveaux, a.dossier, a.photos.map(p => p.nom)); etat('Enregistrement…', 95); await commit(ch, `Ajout de ${ch.length} photos dans « ${a.dossier} »`); await apres(`${ch.length} photos ajoutées.`, a.dossier); }
+    catch (e) { erreur(e); }
+  };
+  $('renommer').onclick = async () => {
+    const c = lireChamps(); if (!c.titre || !c.date) return etat('Indiquez une date et un titre.', 0, true);
+    const n = faireNom(c.date, c.cat, c.titre); if (n === a.dossier) return etat('Aucun changement.', 0, true);
+    if (ALBUMS.some(x => x.dossier === n)) return etat('Un album porte déjà ce nom.', 0, true);
+    occupe(true); etat('Enregistrement…', 50);
+    try { await commit(a.photos.flatMap(p => [{ path: `photos/${n}/${p.nom}`, sha: p.sha }, { path: p.path, sha: null }]), `Album renommé : « ${a.dossier} » → « ${n} »`); await apres('Informations enregistrées.', n); }
+    catch (e) { erreur(e); }
+  };
+  $('suppr').onclick = async () => {
+    if (!confirm(`Supprimer ${asuppr.size} photo(s) de l'album ? Cette action est définitive sur le site.`)) return;
+    occupe(true); etat('Suppression…', 50);
+    try { await commit([...asuppr].map(j => ({ path: a.photos[j].path, sha: null })), `Suppression de ${asuppr.size} photos dans « ${a.dossier} »`); await apres('Photos supprimées.', a.dossier); }
+    catch (e) { erreur(e); }
+  };
+  $('supprAlb').onclick = async () => {
+    if (!confirm(`Supprimer tout l'album « ${a.titre} » et ses ${a.photos.length} photos ?`)) return;
+    occupe(true); etat('Suppression…', 50);
+    try { await commit(a.photos.map(p => ({ path: p.path, sha: null })), `Suppression de l'album « ${a.dossier} »`); await apres('Album supprimé.', null); }
+    catch (e) { erreur(e); }
+  };
+}
+
+function route() {
+  if (!TOKEN) return ecranConnexion();
+  const h = location.hash.slice(1);
+  if (h === 'nouveau') ecranNouveau();
+  else if (/^a\d+$/.test(h)) ecranAlbum(+h.slice(1));
+  else ecranListe();
+  scrollTo(0, 0);
+}
+addEventListener('hashchange', () => TOKEN && route());
+$('deco').onclick = () => { store.set('ale-admin-jeton', null); TOKEN = null; location.hash = ''; ecranConnexion(); };
+TOKEN ? demarrer() : ecranConnexion();
+}
+</script>
+</body>
+</html>
