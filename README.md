@@ -18,7 +18,7 @@ Un site qui ne sert qu'à une chose : montrer les photos du club et permettre à
    ```
 
    Le format est : **date (AAAA-MM-JJ)**, puis **catégorie**, puis **` - Titre`**.
-   Les catégories reconnues sont dans `club.json` (Seniors, Juniors, Cadets, École de rugby, Féminines, Vie du club).
+   Les catégories reconnues sont dans `club.json` (Seniors, Jeunes, École de rugby, Tournoi partenaires, Vie du club).
 2. Ouvrez le dépôt sur github.com, puis le dossier **`photos`**.
 3. Cliquez sur **Add file → Upload files**, puis glissez-déposez **le dossier entier** (pas seulement les photos) dans la page.
    GitHub accepte 100 fichiers par envoi : pour un gros album, faites-le en plusieurs fois, en déposant ensuite les photos restantes dans le dossier de l'album.

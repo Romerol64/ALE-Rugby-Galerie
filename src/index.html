@@ -11,8 +11,8 @@
 <link href="https://fonts.googleapis.com/css2?family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light dark;--club:#0048dc;--club2:#fff;
---or:linear-gradient(115deg,#9a7a12 0%,#bd9c20 24%,#f4e39a 47%,#e0c33f 62%,#a5841a 100%);
---orTxt:#2a2100;--orPlein:#bd9c20;
+--or:linear-gradient(115deg,#7a5c08 0%,#a8871a 26%,#d2b13e 48%,#b8962a 62%,#7f610c 100%);
+--orTxt:#fff;--orPlein:#bd9c20;
 --bg:light-dark(#fff,#0a0f1e);--ink:light-dark(#141824,#eef1f8);--mute:light-dark(#646b7a,#a3abbd);--line:light-dark(#e6e8ee,#232a3d);--soft:light-dark(#f5f6f9,#121a2e)}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:300 17px/1.6 Jost,system-ui,sans-serif;overflow-x:clip}
@@ -22,7 +22,7 @@ img{display:block;max-width:100%}
 .wrap{max-width:1240px;margin:0 auto;padding:0 24px}
 svg{width:20px;height:20px;flex:none}
 button,.btn{font:500 16px Jost,sans-serif;min-height:46px;padding:0 22px;border-radius:2px;border:1px solid currentColor;background:none;color:inherit;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:9px;text-decoration:none;white-space:nowrap}
-.or{background:var(--or);background-size:200% 100%;background-position:20% 0;border:0;color:var(--orTxt);transition:background-position .5s}
+.or{text-shadow:0 1px 2px #0000004d;font-weight:600;background:var(--or);background-size:200% 100%;background-position:20% 0;border:0;color:var(--orTxt);transition:background-position .5s}
 .or:hover{background-position:80% 0}
 :focus-visible{outline:2px solid var(--orPlein);outline-offset:3px}
 .filet{width:72px;height:3px;background:var(--or);margin:18px auto}
@@ -159,7 +159,8 @@ const sel = new Set();
 function accueil() {
   const a0 = DATA[0];
   const tot = DATA.reduce((s, a) => s + a.photos.length, 0);
-  const cats = ['Toutes', ...new Set(DATA.map(a => a.categorie))];
+  const pres = new Set(DATA.map(a => a.categorie));
+  const cats = ['Toutes', ...(CLUB.categories || []).filter(c => pres.has(c)), ...[...pres].filter(c => !(CLUB.categories || []).includes(c))];
   $('app').innerHTML = `
   <section class="couv">${a0 ? `<img src="${esc(a0.photos[0].w)}" alt="" fetchpriority="high">` : ''}${nav(DATA.length ? `${DATA.length} albums · ${tot} photos` : '')}
     <div class="in">${ECU ? `<img class="ecu" src="${esc(ECU)}" alt="Logo ${esc(CLUB.nom)}">` : ''}
