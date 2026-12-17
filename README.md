@@ -41,10 +41,11 @@ Modifiez **`club.json`** (cliquez dessus, puis sur le crayon) :
 | Champ | Rôle |
 |---|---|
 | `nom` | Nom du club, affiché en haut |
-| `logo` | Chemin du logo déposé dans le dépôt, ex. `logo.png` (laisser vide sinon) |
+| `nomCourt` | Nom court, affiché dans le bandeau du haut |
+| `logo` | Logo blanc, affiché sur les photos en haut de page (`logo.png`) |
+| `logoCouleur` | Logo en couleur, affiché en grand sur l'accueil et en bas de page (`logo-couleur.svg`) |
+| `favicon` | Icône de l'onglet et de l'écran d'accueil du téléphone (`favicon.png`) |
 | `couleurPrincipale` | Couleur des bandeaux, ex. `#7a1022` |
-| `couleurSecondaire` | Couleur du texte sur les bandeaux |
-| `couleurAccent` | Couleur des boutons |
 | `contact` | Adresse pour demander le retrait d'une photo |
 | `categories` | Liste des catégories d'albums |
 

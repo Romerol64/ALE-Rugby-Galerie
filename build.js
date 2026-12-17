@@ -70,7 +70,7 @@ async function main() {
   html = html.replace('"__CLUB__"', JSON.stringify(club).replace(/</g, '\\u003c'))
     .replace(/__NOM__/g, club.nom.replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c])));
   fs.writeFileSync(path.join(OUT, 'index.html'), html);
-  if (club.logo && fs.existsSync(path.join(ROOT, club.logo))) fs.copyFileSync(path.join(ROOT, club.logo), path.join(OUT, path.basename(club.logo)));
+  for (const f of [club.logo, club.logoCouleur, club.favicon]) if (f && fs.existsSync(path.join(ROOT, f))) fs.copyFileSync(path.join(ROOT, f), path.join(OUT, path.basename(f)));
   fs.copyFileSync(require.resolve('jszip/dist/jszip.min.js'), path.join(OUT, 'jszip.min.js'));
   fs.writeFileSync(path.join(OUT, '.nojekyll'), '');
   console.log(`\n${albums.length} albums, ${albums.reduce((s, a) => s + a.photos.length, 0)} photos → dist/`);
