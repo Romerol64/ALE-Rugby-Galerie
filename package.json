@@ -1,0 +1,16 @@
+{
+  "name": "galerie-rugby",
+  "version": "1.0.0",
+  "description": "Galerie photo du club de rugby",
+  "scripts": {
+    "build": "node build.js",
+    "apercu": "node build.js && npx --yes serve dist"
+  },
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "jszip": "^3.10.1",
+    "sharp": "^0.33.5"
+  },
+  "private": true
+}

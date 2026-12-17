@@ -1,0 +1,17 @@
+{
+  "nom": "ALE Rugby",
+  "sousTitre": "Les photos du club, à voir et à télécharger librement",
+  "logo": "",
+  "couleurPrincipale": "#7a1022",
+  "couleurSecondaire": "#ffffff",
+  "couleurAccent": "#f4b400",
+  "contact": "",
+  "categories": [
+    "Seniors",
+    "Juniors",
+    "Cadets",
+    "École de rugby",
+    "Féminines",
+    "Vie du club"
+  ]
+}

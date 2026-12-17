@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Photos – __NOM__</title>
+<meta name="description" content="Galerie photo de __NOM__ : tous les albums des matchs et de la vie du club, à voir et à télécharger librement.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--club:#7a1022;--club2:#fff;--acc:#f4b400;
+--bg:light-dark(#fff,#121012);--ink:light-dark(#17121a,#f3eef0);--soft:light-dark(#f4f1ef,#1e1a1d);--mute:light-dark(#5d5559,#b5abb0);--line:light-dark(#e4dfdc,#322c30)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Barlow,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Barlow Condensed",Impact,sans-serif;line-height:1.05;margin:0;font-weight:800}
+a{color:inherit}
+img{display:block;max-width:100%}
+button,.btn{font:600 16px Barlow,sans-serif;min-height:44px;padding:0 18px;border-radius:999px;border:2px solid currentColor;background:none;color:inherit;cursor:pointer;display:inline-flex;align-items:center;gap:8px;text-decoration:none;white-space:nowrap}
+.btn.plein,button.plein{background:var(--acc);border-color:var(--acc);color:#1a1300}
+button:focus-visible,.btn:focus-visible,input:focus-visible,select:focus-visible,.vignette:focus-visible,.carte:focus-visible{outline:3px solid var(--acc);outline-offset:3px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
+svg{width:20px;height:20px;flex:none}
+
+/* en-tête */
+header{background:var(--club);color:var(--club2)}
+header .wrap{display:flex;align-items:center;gap:14px;min-height:68px}
+header a.marque{display:flex;align-items:center;gap:12px;text-decoration:none}
+header img{height:44px;width:auto}
+header .nom{font:800 24px/1 "Barlow Condensed",sans-serif;text-transform:uppercase;letter-spacing:.02em}
+header .nb{margin-left:auto;opacity:.85;font-size:15px}
+
+/* une */
+.une{background:var(--club);color:var(--club2);padding-bottom:36px}
+.une .wrap{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:32px;align-items:center}
+.une figure{margin:0;border-radius:14px;overflow:hidden;aspect-ratio:3/2;background:#0003}
+.une figure img{width:100%;height:100%;object-fit:cover}
+.une h1{font-size:clamp(34px,5vw,54px);text-transform:uppercase}
+.une p{margin:10px 0 22px;opacity:.9;font-size:17px}
+.une .tag{display:inline-block;background:var(--acc);color:#1a1300;font-weight:600;padding:2px 12px;border-radius:999px;margin-bottom:14px;font-size:14px}
+@media(max-width:780px){.une .wrap{grid-template-columns:minmax(0,1fr);gap:18px}.une{padding-top:4px}}
+
+/* filtres */
+.filtres{display:flex;flex-wrap:wrap;gap:10px;align-items:center;padding:28px 0 18px}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:4px 2px;flex:1 1 420px}
+.chips button{border-width:1.5px;border-color:var(--line);font-size:15px;min-height:40px;padding:0 14px;flex:none}
+.chips button[aria-pressed=true]{background:var(--club);border-color:var(--club);color:var(--club2)}
+.filtres input{font:16px Barlow,sans-serif;min-height:44px;padding:0 16px;border-radius:999px;border:1.5px solid var(--line);background:var(--soft);color:var(--ink);flex:0 1 280px}
+
+/* albums */
+.albums{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:22px;padding-bottom:56px}
+.carte{text-decoration:none;display:block;border-radius:12px}
+.carte .cov{aspect-ratio:4/3;border-radius:12px;overflow:hidden;background:var(--soft);position:relative}
+.carte img{width:100%;height:100%;object-fit:cover;transition:transform .3s}
+.carte:hover img{transform:scale(1.04)}
+.carte .n{position:absolute;right:10px;bottom:10px;background:#000a;color:#fff;font-size:14px;padding:2px 10px;border-radius:999px}
+.carte h3{font-size:23px;margin:10px 0 2px}
+.carte small{color:var(--mute);font-size:15px}
+.carte small b{color:var(--club);font-weight:600}
+:root:not([data-theme=light]) .carte small b{color:light-dark(var(--club),var(--acc))}
+.vide{padding:40px 0 80px;color:var(--mute)}
+
+/* album */
+.tete{background:var(--club);color:var(--club2);padding:26px 0 30px}
+.tete .retour{border:0;padding:0;min-height:36px;opacity:.9}
+.tete h1{font-size:clamp(32px,4.6vw,50px);text-transform:uppercase;margin:8px 0 6px}
+.tete .actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.grille{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:6px;padding:20px 0 100px}
+@media(max-width:600px){.grille{grid-template-columns:repeat(3,minmax(0,1fr));gap:3px;margin:0 -14px}.wrap{padding:0 14px}}
+.vignette{position:relative;aspect-ratio:1;background:var(--soft);border:0;padding:0;border-radius:4px;overflow:hidden;cursor:zoom-in;min-height:0}
+.vignette img{width:100%;height:100%;object-fit:cover}
+.vignette .coche{position:absolute;top:8px;left:8px;width:28px;height:28px;border-radius:50%;border:2px solid #fff;background:#0004;display:none;place-items:center;color:#1a1300}
+.sel .vignette{cursor:pointer}
+.sel .vignette .coche{display:grid}
+.vignette[aria-pressed=true] .coche{background:var(--acc);border-color:var(--acc)}
+.vignette[aria-pressed=true] img{opacity:.75;transform:scale(.92);border-radius:6px}
+.barre{position:fixed;left:0;right:0;bottom:0;background:var(--club);color:var(--club2);padding:12px 0;transform:translateY(110%);transition:transform .2s,visibility .2s;visibility:hidden;z-index:5;box-shadow:0 -6px 20px #0003}
+.barre.vu{transform:none;visibility:visible}
+.barre .wrap{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.barre .wrap span{margin-right:auto;font-weight:600}
+
+/* visionneuse */
+.lb{position:fixed;inset:0;background:#0b090b;color:#fff;z-index:10;display:none;grid-template-rows:auto minmax(0,1fr) auto}
+.lb.vu{display:grid}
+.lb .haut,.lb .bas{display:flex;align-items:center;gap:10px;padding:10px 14px;flex-wrap:wrap}
+.lb .haut span{margin-right:auto;opacity:.8;font-size:15px}
+.lb .img{position:relative;display:grid;place-items:center;padding:0 8px;touch-action:pan-y}
+.lb .img img{max-width:100%;max-height:100%;object-fit:contain;user-select:none}
+.lb .nav{position:absolute;top:50%;translate:0 -50%;width:52px;height:52px;padding:0;justify-content:center;border:0;background:#0007}
+.lb .prec{left:12px}.lb .suiv{right:12px}
+.lb .bas{justify-content:center}
+.lb button{border-color:#fff6}
+@media(max-width:600px){.lb .nav{display:none}}
+
+footer{background:var(--soft);color:var(--mute);padding:28px 0;font-size:15px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:8px 28px}
+footer b{color:var(--ink)}
+.toast{position:fixed;left:50%;bottom:24px;translate:-50% 0;background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:10px;z-index:20;display:none;max-width:90vw}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header><div class="wrap"><a class="marque" href="#"><span id="logo"></span><span class="nom">__NOM__</span></a><span class="nb" id="nb"></span></div></header>
+<main id="app"><div class="wrap vide">Chargement des albums…</div></main>
+<div class="barre" id="barre"><div class="wrap"><span id="nsel">0 photo sélectionnée</span><button id="dlsel" class="plein">Télécharger la sélection</button><button id="finsel">Annuler</button></div></div>
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Photo">
+  <div class="haut"><span id="lbpos"></span><button id="lbdl" class="plein">Télécharger</button><button id="lbx" aria-label="Fermer">Fermer</button></div>
+  <div class="img" id="lbzone"><img id="lbimg" alt=""><button class="nav prec" id="lbp" aria-label="Photo précédente">‹</button><button class="nav suiv" id="lbn" aria-label="Photo suivante">›</button></div>
+  <div class="bas"><small id="lbnom" style="opacity:.6"></small></div>
+</div>
+<footer><div class="wrap"><span>Photos libres de téléchargement pour un usage personnel. Merci de citer <b>__NOM__</b> si vous les publiez.</span><span id="contact"></span></div></footer>
+<div class="toast" id="toast"></div>
+<script src="jszip.min.js" defer></script>
+<script>
+{
+const CLUB = "__CLUB__";
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const R = document.documentElement.style;
+R.setProperty('--club', CLUB.couleurPrincipale); R.setProperty('--club2', CLUB.couleurSecondaire); R.setProperty('--acc', CLUB.couleurAccent);
+if (CLUB.logo) $('logo').innerHTML = `<img src="${esc(CLUB.logo.split('/').pop())}" alt="">`;
+if (CLUB.contact) $('contact').innerHTML = `Une photo de vous ou de votre enfant à retirer ? Écrivez à <b>${esc(CLUB.contact)}</b>`;
+
+const IC = {
+  dl: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11m-5-5 5 5 5-5M5 20h14"/></svg>',
+  sel: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="m8.5 12 2.5 2.5 4.5-5"/></svg>',
+  ok: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" style="width:16px;height:16px"><path d="m6 12 4 4 8-8"/></svg>'
+};
+const fmtDate = d => d ? new Date(d + 'T12:00:00').toLocaleDateString('fr-FR', {day:'numeric', month:'long', year:'numeric'}) : '';
+const mo = n => n > 1e9 ? (n/1e9).toFixed(1).replace('.', ',') + ' Go' : Math.max(1, Math.round(n/1e6)) + ' Mo';
+const plur = (n, s) => `${n} ${s}${n > 1 ? 's' : ''}`;
+const toast = (t, ms = 2600) => { const e = $('toast'); e.textContent = t; e.style.display = 'block'; clearTimeout(toast.t); if (ms) toast.t = setTimeout(() => e.style.display = 'none', ms); };
+
+let DATA = [], cat = 'Toutes', q = '', album = null, idx = 0, selMode = false;
+const sel = new Set();
+
+function accueil() {
+  const a0 = DATA[0];
+  const cats = ['Toutes', ...new Set(DATA.map(a => a.categorie))];
+  const tot = DATA.reduce((s, a) => s + a.photos.length, 0);
+  $('nb').textContent = `${plur(DATA.length, 'album')} · ${tot} photos`;
+  if (!a0) { $('app').innerHTML = '<div class="wrap vide">Aucun album pour le moment. Les photos arrivent bientôt !</div>'; return; }
+  const cov = a0.photos[0];
+  $('app').innerHTML = `
+  <section class="une"><div class="wrap">
+    <figure><img src="${esc(cov.w)}" alt="" fetchpriority="high"></figure>
+    <div><span class="tag">Dernier album</span><h1>${esc(a0.titre)}</h1>
+      <p>${esc(a0.categorie)} · ${esc(fmtDate(a0.date))} · ${a0.photos.length} photos</p>
+      <a class="btn plein" href="#${esc(a0.slug)}">Voir les photos</a></div>
+  </div></section>
+  <div class="wrap">
+    <div class="filtres"><div class="chips" id="chips">${cats.map(c => `<button aria-pressed="${c === cat}" data-c="${esc(c)}">${esc(c)}</button>`).join('')}</div>
+    <input id="q" type="search" placeholder="Rechercher un match, un adversaire…" aria-label="Rechercher un album" value="${esc(q)}"></div>
+    <div class="albums" id="albums"></div>
+  </div>`;
+  liste();
+}
+
+function liste() {
+  const t = q.trim().toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+  const l = DATA.filter(a => (cat === 'Toutes' || a.categorie === cat) &&
+    (!t || (a.titre + ' ' + a.categorie + ' ' + a.date).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').includes(t)));
+  $('albums').innerHTML = l.length ? l.map(a => `<a class="carte" href="#${esc(a.slug)}">
+    <div class="cov"><img src="${esc(a.photos[0].t)}" alt="" loading="lazy"><span class="n">${a.photos.length} photos</span></div>
+    <h3>${esc(a.titre)}</h3><small><b>${esc(a.categorie)}</b> · ${esc(fmtDate(a.date))}</small></a>`).join('')
+    : '<p class="vide">Aucun album ne correspond.</p>';
+}
+
+function vueAlbum(a) {
+  album = a; sel.clear(); selMode = false; majSel();
+  const poids = a.photos.reduce((s, p) => s + p.taille, 0);
+  $('app').innerHTML = `
+  <section class="tete"><div class="wrap">
+    <a class="btn retour" href="#">‹ Tous les albums</a>
+    <h1>${esc(a.titre)}</h1><div>${esc(a.categorie)} · ${esc(fmtDate(a.date))} · ${a.photos.length} photos</div>
+    <div class="actions"><button class="plein" id="tout">${IC.dl}Tout télécharger (${mo(poids)})</button><button id="choisir">${IC.sel}Choisir des photos</button></div>
+  </div></section>
+  <div class="wrap"><div class="grille" id="grille">${a.photos.map((p, i) => `<button class="vignette" data-i="${i}" aria-label="Photo ${i + 1}" aria-pressed="false"><img src="${esc(p.t)}" alt="" loading="lazy" width="320" height="320"><span class="coche">${IC.ok}</span></button>`).join('')}</div></div>`;
+  scrollTo(0, 0);
+}
+
+function majSel() {
+  $('grille')?.classList.toggle('sel', selMode);
+  $('barre').classList.toggle('vu', selMode);
+  $('nsel').textContent = !sel.size ? 'Touchez les photos à garder' : sel.size > 1 ? `${sel.size} photos sélectionnées` : '1 photo sélectionnée';
+  $('dlsel').disabled = !sel.size;
+  document.querySelectorAll('.vignette').forEach(v => v.setAttribute('aria-pressed', sel.has(+v.dataset.i)));
+}
+
+// --- téléchargements ---
+const mobile = matchMedia('(pointer:coarse)').matches;
+async function dlUne(p) {
+  const nom = album.slug + '-' + p.w.split('/').pop();
+  try {
+    if (mobile && navigator.canShare) {
+      toast('Préparation…', 0);
+      const b = await (await fetch(p.w)).blob();
+      const f = new File([b], nom, { type: b.type || 'image/jpeg' });
+      if (navigator.canShare({ files: [f] })) { $('toast').style.display = 'none'; await navigator.share({ files: [f] }); return; }
+    }
+  } catch (e) { if (e.name === 'AbortError') { $('toast').style.display = 'none'; return; } }
+  const a = document.createElement('a'); a.href = p.w; a.download = nom; document.body.append(a); a.click(); a.remove();
+  toast('Téléchargement lancé');
+}
+async function dlZip(list, nom) {
+  if (list.length === 1) return dlUne(list[0]);
+  if (!window.JSZip) return toast('Un instant, réessayez dans 2 secondes.');
+  const zip = new JSZip(); let n = 0;
+  try {
+    for (const p of list) {
+      toast(`Préparation : ${++n} / ${list.length} photos…`, 0);
+      zip.file(p.w.split('/').pop(), await (await fetch(p.w)).blob(), { binary: true });
+    }
+    toast('Création du fichier .zip…', 0);
+    const b = await zip.generateAsync({ type: 'blob', compression: 'STORE' });
+    const a = document.createElement('a'); a.href = URL.createObjectURL(b); a.download = nom + '.zip';
+    document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 60000);
+    toast('Téléchargement lancé');
+  } catch (e) { toast('Le téléchargement a échoué. Vérifiez votre connexion et réessayez.', 5000); }
+}
+
+// --- visionneuse ---
+function ouvrir(i) { idx = i; montrer(); $('lb').classList.add('vu'); document.body.style.overflow = 'hidden'; $('lbx').focus(); }
+function fermer() { $('lb').classList.remove('vu'); document.body.style.overflow = ''; document.querySelector(`.vignette[data-i="${idx}"]`)?.focus(); }
+function montrer() {
+  const p = album.photos[idx]; $('lbimg').src = p.w;
+  $('lbpos').textContent = `${idx + 1} / ${album.photos.length}`; $('lbnom').textContent = p.nom;
+  [idx - 1, idx + 1].forEach(j => { const q = album.photos[j]; if (q) new Image().src = q.w; });
+}
+const aller = d => { if (!album) return; idx = (idx + d + album.photos.length) % album.photos.length; montrer(); };
+
+// --- événements ---
+document.addEventListener('click', e => {
+  const c = e.target.closest('[data-c]'); if (c) { cat = c.dataset.c; document.querySelectorAll('#chips button').forEach(b => b.setAttribute('aria-pressed', b === c)); liste(); return; }
+  const v = e.target.closest('.vignette');
+  if (v) { const i = +v.dataset.i; if (selMode) { sel.has(i) ? sel.delete(i) : sel.add(i); majSel(); } else ouvrir(i); return; }
+  if (e.target.closest('#tout')) return dlZip(album.photos, album.slug);
+  if (e.target.closest('#choisir')) { selMode = true; majSel(); return; }
+});
+document.addEventListener('input', e => { if (e.target.id === 'q') { q = e.target.value; liste(); } });
+$('finsel').onclick = () => { selMode = false; sel.clear(); majSel(); };
+$('dlsel').onclick = () => dlZip([...sel].sort((a, b) => a - b).map(i => album.photos[i]), album.slug + '-selection');
+$('lbx').onclick = fermer; $('lbp').onclick = () => aller(-1); $('lbn').onclick = () => aller(1);
+$('lbdl').onclick = () => dlUne(album.photos[idx]);
+addEventListener('keydown', e => {
+  if (!$('lb').classList.contains('vu')) return;
+  if (e.key === 'Escape') fermer(); else if (e.key === 'ArrowLeft') aller(-1); else if (e.key === 'ArrowRight') aller(1);
+});
+let x0 = null;
+$('lbzone').addEventListener('touchstart', e => x0 = e.touches[0].clientX, { passive: true });
+$('lbzone').addEventListener('touchend', e => { if (x0 == null) return; const dx = e.changedTouches[0].clientX - x0; if (Math.abs(dx) > 50) aller(dx < 0 ? 1 : -1); x0 = null; });
+
+function route() {
+  const s = location.hash.slice(1);
+  if ($('lb').classList.contains('vu')) fermer();
+  const a = DATA.find(a => a.slug === s);
+  if (a) { vueAlbum(a); document.title = `${a.titre} – Photos ${CLUB.nom}`; }
+  else { album = null; selMode = false; majSel(); accueil(); document.title = `Photos – ${CLUB.nom}`; }
+}
+addEventListener('hashchange', route);
+fetch('data.json', { cache: 'no-cache' }).then(r => r.json()).then(d => { DATA = d.albums; route(); })
+  .catch(() => $('app').innerHTML = '<div class="wrap vide">Impossible de charger les albums. Rechargez la page.</div>');
+}
+</script>
+</body>
+</html>

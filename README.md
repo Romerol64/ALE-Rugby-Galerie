@@ -1,1 +1,75 @@
-# ALE-Rugby-Galerie
+# Galerie photo du club
+
+Un site qui ne sert qu'à une chose : montrer les photos du club et permettre à chacun de les télécharger.
+
+- Tous ceux qui ont le lien peuvent voir les albums, sans compte ni mot de passe.
+- On peut télécharger une photo, un album entier (.zip), ou seulement les photos qu'on a choisies.
+- Ça marche sur téléphone : sur mobile, « Télécharger » ouvre le menu de partage, d'où l'on peut enregistrer la photo dans sa galerie.
+- L'hébergement est gratuit (GitHub Pages).
+
+---
+
+## Ajouter un album (aucune connaissance technique nécessaire)
+
+1. Sur votre ordinateur, mettez les photos dans un dossier nommé comme l'album, par exemple :
+
+   ```
+   2026-12-13 Seniors - Victoire contre le XV Voisin
+   ```
+
+   Le format est : **date (AAAA-MM-JJ)**, puis **catégorie**, puis **` - Titre`**.
+   Les catégories reconnues sont dans `club.json` (Seniors, Juniors, Cadets, École de rugby, Féminines, Vie du club).
+2. Ouvrez le dépôt sur github.com, puis le dossier **`photos`**.
+3. Cliquez sur **Add file → Upload files**, puis glissez-déposez **le dossier entier** (pas seulement les photos) dans la page.
+   GitHub accepte 100 fichiers par envoi : pour un gros album, faites-le en plusieurs fois, en déposant ensuite les photos restantes dans le dossier de l'album.
+4. Cliquez sur **Commit changes**.
+
+Le site se met à jour tout seul en 1 à 3 minutes (onglet **Actions** pour suivre).
+
+**Ajouter des photos à un album existant :** ouvrez son dossier, puis Add file → Upload files.
+**Supprimer une photo :** ouvrez-la dans GitHub, puis cliquez sur « … » → Delete file.
+**Supprimer un album :** supprimez toutes ses photos.
+
+Formats acceptés : JPG, PNG, WebP. Pas besoin de réduire les photos : le site crée lui-même les miniatures et une version haute définition (2400 px) pour l'affichage et le téléchargement.
+
+> Les albums d'exemple (photos dessinées) sont là pour la démonstration : supprimez-les quand vous ajoutez les vraies photos.
+
+## Personnaliser le club
+
+Modifiez **`club.json`** (cliquez dessus, puis sur le crayon) :
+
+| Champ | Rôle |
+|---|---|
+| `nom` | Nom du club, affiché en haut |
+| `logo` | Chemin du logo déposé dans le dépôt, ex. `logo.png` (laisser vide sinon) |
+| `couleurPrincipale` | Couleur des bandeaux, ex. `#7a1022` |
+| `couleurSecondaire` | Couleur du texte sur les bandeaux |
+| `couleurAccent` | Couleur des boutons |
+| `contact` | Adresse pour demander le retrait d'une photo |
+| `categories` | Liste des catégories d'albums |
+
+## Mise en ligne (une seule fois)
+
+1. Créez un dépôt sur GitHub et envoyez-y ce dossier.
+2. Dans le dépôt : **Settings → Pages → Build and deployment → Source : GitHub Actions**.
+3. Lancez la publication : onglet **Actions → Publier la galerie → Run workflow** (ou ajoutez une photo).
+4. L'adresse du site s'affiche dans Settings → Pages, de la forme `https://<compte>.github.io/<depot>/`. C'est ce lien que vous partagez au club.
+
+Pour une adresse plus courte (ex. `photos.monclub.fr`), ajoutez un nom de domaine dans Settings → Pages → Custom domain.
+
+## Limites à connaître
+
+- GitHub Pages accepte un site d'environ **1 Go**, soit à peu près **1 500 à 2 000 photos** dans leur version haute définition. Au-delà, archivez les anciennes saisons dans un autre dépôt ou passez à un stockage dédié.
+- Le dépôt garde les photos d'origine. GitHub recommande de rester sous quelques Go : n'hésitez pas à ne déposer que les meilleures photos.
+- Le lien est public : toute personne qui l'a peut voir les photos. Pour les **mineurs**, assurez-vous d'avoir l'autorisation des parents (droit à l'image) et retirez sans délai toute photo qu'on vous demande d'enlever.
+
+## Pour les techniciens
+
+```bash
+npm install
+npm run apercu   # construit dist/ et l'ouvre sur http://localhost:3000
+```
+
+- `build.js` lit `photos/` et `club.json`, puis génère `dist/` (miniatures WebP, versions HD JPEG, `data.json`, `index.html`).
+- `src/index.html` contient toute l'interface (HTML, CSS, JS, sans framework).
+- `.github/workflows/publier.yml` reconstruit et publie le site à chaque modification de `main`.
